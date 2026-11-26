@@ -212,8 +212,13 @@
       else chargee.onload = function () { if (id === dernierePhoto && dialogue.open) grande.src = original; };
     }
     if (window.exifr) window.exifr.parse(original).then(function (m) {
-      if (id === dernierePhoto && m && m.DateTimeOriginal)
-        infos.textContent = 'Date : ' + m.DateTimeOriginal.toLocaleDateString('fr-FR');
+      if (id === dernierePhoto && m && m.DateTimeOriginal) {
+        var item = document.createElement('div');
+        var dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = 'Date';
+        dd.textContent = m.DateTimeOriginal.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        item.append(dt, dd); infos.appendChild(item);
+      }
     }).catch(function () {});
   }
   document.addEventListener('click', function (e) { var img = e.target.closest('.jour-galerie img'); if (img) ouvrir(img); });

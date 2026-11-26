@@ -268,12 +268,14 @@
 
   function ajouter(nom, valeur) {
     if (valeur === undefined || valeur === null || valeur === "") return;
+    var item = document.createElement("div");
     var dt = document.createElement("dt");
     var dd = document.createElement("dd");
     dt.textContent = nom;
     dd.textContent = valeur;
-    infos.appendChild(dt);
-    infos.appendChild(dd);
+    item.appendChild(dt);
+    item.appendChild(dd);
+    infos.appendChild(item);
   }
 
   function afficherInfos(m) {

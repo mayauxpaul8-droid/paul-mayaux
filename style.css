@@ -157,7 +157,7 @@ footer {
   max-height: none;
   margin: 0;
   border: 0;
-  padding: 3.5rem 1rem 5rem;
+  padding: max(4rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
   overflow: hidden;
   background: #101114;
   color: #fff;
@@ -170,11 +170,13 @@ footer {
 .visionneuse img {
   display: block;
   margin: 0 auto;
-  max-width: min(100%, 100vw);
-  max-height: 100%;
+  max-width: 100%;
+  max-height: calc(100dvh - 10rem);
   width: auto;
   height: auto;
   object-fit: contain;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .visionneuse .fermer {
   display: block;
@@ -192,20 +194,24 @@ footer {
 }
 .visionneuse .fermer:hover { border-color: #fff; background: rgba(255,255,255,.12); }
 .visionneuse .infos {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.2rem 1.25rem;
-  position: absolute;
-  left: 1rem;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  margin: 0;
-  padding: .5rem .75rem;
-  background: rgba(16, 17, 20, .72);
-  font-size: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .65rem 1.5rem;
+  flex: 0 0 auto;
+  width: min(100%, 78rem);
+  max-height: 22dvh;
+  overflow: auto;
+  margin: .75rem auto 0;
+  padding: .85rem 1rem;
+  border-top: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06);
+  font-size: .9rem;
 }
 .visionneuse .infos:empty { display: none; }
-.visionneuse dt { color: #c4c7ce; }
-.visionneuse dd { margin: 0; }
+.visionneuse .infos > div { display: grid; gap: .1rem; min-width: max-content; }
+.visionneuse dt { color: #aeb3be; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.visionneuse dd { margin: 0; color: #fff; }
 
 /* ---------- Menu déroulant (à gauche, s'ouvre au survol) ---------- */
 .gauche { display: flex; align-items: baseline; gap: 2.5rem; }
